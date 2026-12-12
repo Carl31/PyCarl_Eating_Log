@@ -6,6 +6,7 @@ create table if not exists public.entries (
   rating numeric(3, 1) not null check (rating >= 0 and rating <= 10),
   review text not null default '',
   photos jsonb not null default '[]'::jsonb,
+  cuisine text not null default '',
   dishes jsonb not null default '[]'::jsonb,
   created_at bigint not null
 );

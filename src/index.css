@@ -20,6 +20,31 @@ html { scroll-behavior: smooth; }
 body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: 16px; }
 :focus-visible { outline: 2px solid var(--color-sage-dark); outline-offset: 2px; }
 
+.site-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(46rem 34rem at 88% -8%, color-mix(in srgb, var(--color-blush) 62%, transparent), transparent 62%),
+    radial-gradient(40rem 32rem at -10% 20%, color-mix(in srgb, var(--color-sage) 40%, transparent), transparent 60%),
+    radial-gradient(52rem 40rem at 50% 116%, color-mix(in srgb, var(--color-gold) 36%, transparent), transparent 68%),
+    linear-gradient(172deg, var(--color-paper) 0%, var(--color-cream) 50%, var(--color-paper) 100%);
+}
+.site-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(color-mix(in srgb, var(--color-ink) 10%, transparent) 1px, transparent 1.5px);
+  background-size: 24px 24px;
+  opacity: .35;
+  -webkit-mask-image: radial-gradient(70% 60% at 85% 0%, #000 0%, transparent 68%);
+  mask-image: radial-gradient(70% 60% at 85% 0%, #000 0%, transparent 68%);
+}
+
+.page { animation: page-in .5s cubic-bezier(.22, .61, .36, 1); }
+@keyframes page-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
 .fade { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
 .fade.in { opacity: 1; transform: none; }
 .panel { animation: rise .22s ease-out; }
@@ -31,6 +56,7 @@ body { background: var(--color-paper); color: var(--color-ink); font-family: var
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .fade { opacity: 1; transform: none; transition: none; }
+  .page { animation: none; }
   .panel, .backdrop, .swap { animation: none; }
   * { transition-duration: 0s !important; }
 }

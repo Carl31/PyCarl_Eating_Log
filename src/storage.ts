@@ -45,6 +45,7 @@ interface Row {
   rating: number | string
   review: string
   photos: string[] | null
+  cuisine: string | null
   dishes: RowDish[] | null
   created_at: number | string
 }
@@ -92,6 +93,7 @@ const supabaseStore: JournalStore = {
       review: r.review,
       photos: (r.photos ?? []).map((p) => urls.get(p) ?? ''),
       photoPaths: r.photos ?? [],
+      cuisine: r.cuisine || undefined,
       createdAt: Number(r.created_at),
       dishes: (r.dishes ?? []).map((d) => ({
         id: d.id,
@@ -125,6 +127,7 @@ const supabaseStore: JournalStore = {
       rating: entry.rating,
       review: entry.review,
       photos: photoPaths.filter(Boolean),
+      cuisine: entry.cuisine ?? '',
       dishes,
       created_at: entry.createdAt,
     })

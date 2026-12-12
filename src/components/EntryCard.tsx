@@ -32,7 +32,10 @@ export default function EntryCard({ entry: e, onEdit, onDelete, onPhoto }: Props
       <article ref={ref} className={`fade ${seen ? 'in' : ''} bg-surface border border-line rounded-3xl p-5 sm:p-8`}>
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className="text-[15px] text-muted">{date}</p>
+            <p className="text-[15px] text-muted">
+              {date}
+              {e.cuisine && <span className="text-sage-dark"> · {e.cuisine}</span>}
+            </p>
             <h2 className="font-display text-3xl sm:text-4xl leading-tight mt-1 break-words">{e.name}</h2>
             {e.mapsUrl && (
               <a href={e.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-block mt-2 text-[15px] text-sage-dark underline underline-offset-4">

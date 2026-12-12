@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Entry } from '../types'
 import { ACCEPT, toPhotos } from '../image'
+import { CUISINES } from '../cuisines'
 
 interface Draft { id: string; name: string; photo?: string; photoPath?: string; rating: string; notes: string }
 interface Props { initial: Entry | null; onSave: (e: Entry) => Promise<void>; onClose: () => void }
@@ -18,6 +19,7 @@ export default function EntryForm({ initial, onSave, onClose }: Props) {
   const [date, setDate] = useState(initial?.date ?? today())
   const [rating, setRating] = useState(initial ? String(initial.rating) : '')
   const [review, setReview] = useState(initial?.review ?? '')
+  const [cuisine, setCuisine] = useState(initial?.cuisine ?? '')
   const [photos, setPhotos] = useState<string[]>(initial?.photos ?? [])
   const [photoPaths, setPhotoPaths] = useState<string[]>(initial?.photoPaths ?? [])
   const [dishes, setDishes] = useState<Draft[]>(
@@ -73,6 +75,7 @@ export default function EntryForm({ initial, onSave, onClose }: Props) {
       id: initial?.id ?? crypto.randomUUID(),
       createdAt: initial?.createdAt ?? Date.now(),
       name: name.trim(), mapsUrl: url.trim(), date, review: review.trim(), photos, photoPaths,
+      cuisine: cuisine || undefined,
       rating: Number(rating),
       dishes: dishes.filter((d) => d.name.trim()).map((d) => ({
         id: d.id, name: d.name.trim(), photo: d.photo, photoPath: d.photoPath,
@@ -117,6 +120,15 @@ export default function EntryForm({ initial, onSave, onClose }: Props) {
               <input id="rating" type="number" inputMode="decimal" min={0} max={10} step={0.1} className={field} value={rating} onChange={(e) => setRating(e.target.value)} aria-invalid={!!errors.rating} aria-describedby="err-rating" />
               {err('rating')}
             </div>
+          </div>
+
+          <div>
+            <label htmlFor="cuisine" className={label}>Cuisine</label>
+            <select id="cuisine" className={field} value={cuisine} onChange={(e) => setCuisine(e.target.value)}>
+              <option value="">Not tagged</option>
+              {CUISINES.map((c) => <option key={c} value={c}>{c}</option>)}
+            </select>
+            <p className="text-[15px] text-muted mt-1">Links this place to the cuisine checklist.</p>
           </div>
 
           <div>

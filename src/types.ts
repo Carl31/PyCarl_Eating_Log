@@ -16,6 +16,7 @@ export interface Entry {
   review: string
   photos: string[] // display URLs
   photoPaths?: string[] // storage object paths (Supabase only)
+  cuisine?: string
   dishes: Dish[]
   createdAt: number
 }

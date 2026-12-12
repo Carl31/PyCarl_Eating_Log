@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { JOURNAL_EMAIL, signInWithPasscode } from '../supabase'
+import lockImg from '../public/lock_image.jpeg'
 
 interface Props { onDone: () => void }
 
@@ -25,11 +26,8 @@ export default function Login({ onDone }: Props) {
   return (
     <div className="min-h-screen bg-paper flex items-center justify-center p-5">
       <form onSubmit={submit} className="panel w-full max-w-sm rounded-3xl border border-line bg-surface p-7 sm:p-9">
-        <div className="mb-7 aspect-[16/7] w-full overflow-hidden rounded-2xl bg-cream relative">
-          <div className="absolute inset-0 bg-linear-to-br from-sage/25 via-blush/25 to-gold/20" aria-hidden="true" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <p className="font-display text-2xl text-sage-dark/70">Our table</p>
-          </div>
+        <div className="mb-7 aspect-[16/7] w-full overflow-hidden rounded-2xl bg-cream">
+          <img src={lockImg} alt="" className="h-full w-full object-cover" />
         </div>
         <h1 className="font-display text-3xl leading-tight">Py &amp; Carl's Eating Log</h1>
         <p className="text-muted mt-2 mb-6">Enter the shared passcode to open the journal.</p>
